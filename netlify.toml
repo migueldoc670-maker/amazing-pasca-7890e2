@@ -1,0 +1,4 @@
+# Web estática: sin paso de build, se publica la carpeta raíz tal cual.
+[build]
+  publish = "."
+  command = "echo \"Web estatica, sin build\""
