@@ -405,6 +405,26 @@ footer .links a{text-decoration:none;border-bottom:1px solid var(--faint)}
 </style>
 </head>
 <body>
+<style>
+/* Rendimiento: solo se animan transform y opacity, en capas propias */
+nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,5,5,.94)}
+.beam{will-change:transform,opacity;backface-visibility:hidden}
+.seal{will-change:transform}
+.track{will-change:transform;backface-visibility:hidden}
+.spin,.spin2{will-change:transform}
+.btn.pulse,.play{animation:none}
+.btn.pulse::after{content:"";position:absolute;inset:-2px;border-radius:inherit;box-shadow:0 0 0 3px rgba(255,255,255,.45);pointer-events:none;opacity:0;animation:pulsering 2.4s ease-out infinite;will-change:transform,opacity}
+.play::before{content:"";position:absolute;inset:-2px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.45);pointer-events:none;opacity:0;animation:pulsering 2.4s ease-out infinite;will-change:transform,opacity}
+@keyframes pulsering{0%{transform:scale(1);opacity:1}70%{transform:scale(1.12,1.6);opacity:0}100%{transform:scale(1.12,1.6);opacity:0}}
+.play::before{animation-name:pulsecirc}
+@keyframes pulsecirc{0%{transform:scale(1);opacity:1}70%{transform:scale(1.4);opacity:0}100%{transform:scale(1.4);opacity:0}}
+.live i{position:relative;animation:none}
+.live i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--line);opacity:.6;animation:pingdot 1.8s ease-out infinite;will-change:transform,opacity}
+@keyframes pingdot{0%{transform:scale(1);opacity:.6}70%{transform:scale(3);opacity:0}100%{transform:scale(3);opacity:0}}
+/* Lo que no se ve no se anima */
+.offscreen,.offscreen *,.offscreen *::before,.offscreen *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.btn.pulse::after,.play::before,.live i::after{animation:none!important;opacity:0}}
+</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dc" viewBox="0 0 24 24"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 -.3 13.5.1 17.9a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a13 13 0 0 1-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.1-.9-9.6-3.6-13.5ZM8 15.2c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></symbol></svg>
 
 <nav><div class="wrap">
@@ -724,5 +744,12 @@ Fecha: ___</p></div>
 })();
 </script>
 
+<script>
+(function(){if(!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('offscreen',!e.isIntersecting)})},{rootMargin:'100px'});
+document.querySelectorAll('header.hero,.marquee,main > section,footer').forEach(function(el){io.observe(el)});
+document.addEventListener('visibilitychange',function(){document.documentElement.classList.toggle('offscreen',document.hidden)});
+})();
+</script>
 </body>
 </html>
