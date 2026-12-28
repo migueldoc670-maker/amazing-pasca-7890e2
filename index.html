@@ -466,6 +466,182 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,5,5,.94)
 
 <main>
 
+<style>
+/* ===== PLANES (nuevo) ===== */
+#planes [hidden]{display:none!important}
+.cd i{font-style:normal}
+#planes{position:relative}
+#planes .head.c h2{font-size:clamp(2rem,5vw,3.4rem)}
+.promo-bar{position:relative;display:flex;align-items:center;justify-content:center;gap:14px 22px;flex-wrap:wrap;max-width:860px;margin:0 auto 34px;padding:14px 20px;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:center}
+.promo-bar::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);transform:translateX(-120%);animation:sweep 3.4s ease-in-out infinite;will-change:transform}
+@keyframes sweep{60%,100%{transform:translateX(320%)}}
+.promo-bar b{font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+.cd{display:flex;gap:6px}
+.cd span{display:grid;place-items:center;min-width:52px;padding:6px 8px;border-radius:10px;background:var(--line);color:var(--ink);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.05}
+.cd small{display:block;font-family:var(--mono);font-size:.55rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+
+.pl-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:stretch;perspective:1200px}
+.pl{--rx:0deg;--ry:0deg;position:relative;border-radius:24px;padding:30px 26px;background:var(--panel);border:1px solid var(--faint);display:flex;flex-direction:column;gap:16px;min-width:0;opacity:0;transform:translateY(40px) rotateX(8deg);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.pl.in{opacity:1;transform:rotateX(var(--rx)) rotateY(var(--ry))}
+.pl.in.tilting{transition:transform .12s linear,border-color .3s}
+.pl:hover{border-color:var(--dim)}
+.pl h3{font-size:1.5rem;font-weight:900;text-transform:uppercase;margin:0}
+.pl .tag{align-self:flex-start;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--faint);border-radius:999px;padding:4px 10px;color:var(--dim)}
+.pl .price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.pl .price b{font-size:clamp(2.8rem,5vw,3.8rem);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.pl .price span{color:var(--dim)}
+.pl .price s{color:var(--dim);font-size:1.2rem;font-weight:600}
+.pl .note{color:var(--dim);font-size:.85rem;margin:-6px 0 0}
+.pl ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.pl li{position:relative;padding-left:28px;font-size:.93rem;line-height:1.4;opacity:0;transform:translateX(-8px);transition:opacity .4s,transform .4s}
+.pl.in li{opacity:1;transform:none}
+.pl li svg{position:absolute;left:0;top:.1em;width:18px;height:18px}
+.pl li svg path{fill:none;stroke:var(--line);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .5s ease}
+.pl.in li svg path{stroke-dashoffset:0}
+.pl li.off{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.25)}
+.pl li.off svg path{stroke:var(--faint)}
+.pl .btn{margin-top:auto;justify-content:center}
+
+/* Premium: borde de luz que gira */
+.pl.star{border-color:transparent;background:transparent;isolation:isolate;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 90px rgba(255,255,255,.08)}
+.pl.star::before{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:200%;aspect-ratio:1;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,255,255,.25) 80%,#fff 88%,transparent 95%);transform:translate(-50%,-50%);animation:beamspin 4.5s linear infinite;will-change:transform}
+.pl.star::after{content:"";position:absolute;z-index:-1;inset:1.5px;border-radius:23px;background:radial-gradient(120% 60% at 50% 0,#1c1c1b,#0d0d0d 60%)}
+@keyframes beamspin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.pl.star .tag{background:var(--line);color:var(--ink);border-color:var(--line)}
+.pl .promo{border:1px dashed var(--dim);border-radius:12px;padding:9px 12px;font-size:.83rem;margin:-4px 0 0}
+
+/* App: selector de plan */
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink);border:1px solid var(--faint);border-radius:999px;padding:4px}
+.seg button{position:relative;z-index:1;background:none;border:0;color:var(--dim);font:inherit;font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;padding:9px 4px;border-radius:999px;cursor:pointer;transition:color .3s}
+.seg button[aria-pressed=true]{color:var(--ink)}
+.seg .knob{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:999px;background:var(--line);transition:transform .45s cubic-bezier(.3,1.4,.5,1);will-change:transform}
+.meter{display:grid;gap:6px}
+.meter .lbl{display:flex;justify-content:space-between;font-size:.82rem;color:var(--dim)}
+.meter .lbl b{color:var(--line)}
+.meter .trk{height:8px;border-radius:99px;background:#1d1d1b;overflow:hidden}
+.meter .trk i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#8d8d8a,var(--line));transform-origin:0 50%;transform:scaleX(.15);transition:transform .6s cubic-bezier(.3,1.2,.5,1)}
+
+/* Combo */
+.combo{position:relative;margin-top:22px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px 28px;padding:22px 28px;border-radius:22px;border:1px solid var(--faint);background:linear-gradient(90deg,#101010,#161615 50%,#101010);overflow:hidden;opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.combo.in{opacity:1;transform:none}
+.combo .eq{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem;text-transform:uppercase;white-space:nowrap}
+.combo .eq em{font-style:normal;color:var(--dim);font-weight:300}
+.combo p{margin:0;color:var(--dim);font-size:.92rem}
+.combo .cp{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.combo .cp s{color:var(--dim);font-weight:600}
+.combo .cp b{font-size:2.2rem;font-weight:900}
+.combo .save{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;background:var(--line);color:var(--ink);border-radius:999px;padding:3px 9px;transform:rotate(-4deg);display:inline-block}
+.howto{margin-top:18px}
+
+@media (max-width:980px){.pl-grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto}.pl.star{order:-1}.combo{grid-template-columns:1fr;text-align:center;justify-items:center}}
+@media (prefers-reduced-motion:reduce){.pl,.pl li,.combo{opacity:1!important;transform:none!important}.pl li svg path{stroke-dashoffset:0}}
+</style>
+
+<section id="planes"><div class="wrap">
+  <div class="head c"><span class="mono">Planes</span><h2>Elige tu nivel. <span class="thin">Cámbialo cuando quieras.</span></h2></div>
+
+  <div class="promo-bar" data-only-promo hidden>
+    <span><b>Oferta de lanzamiento:</b> Premium a 35 €/mes con la GPVA App incluida 1 año</span>
+    <div class="cd" id="cd" aria-label="Tiempo que queda de oferta"><span><i id="cdd">0</i><small>días</small></span><span><i id="cdh">00</i><small>horas</small></span><span><i id="cdm">00</i><small>min</small></span><span><i id="cds">00</i><small>seg</small></span></div>
+  </div>
+
+  <div class="pl-grid" id="plgrid">
+    <article class="pl">
+      <span class="tag">Para empezar</span>
+      <h3>Gratis</h3>
+      <div class="price"><b data-to="0">0</b><b>€</b><span>para siempre</span></div>
+      <ul>
+        <li>Chollos de <strong>Nike</strong> y <strong>Adidas</strong> en tiempo real</li>
+        <li>Bots de títulos, descripciones y precios: 5 usos de prueba</li>
+        <li>Auditor de anuncios</li>
+        <li>Comunidad: chat, preguntas, fotos y éxitos</li>
+        <li>Guías para empezar desde cero</li>
+        <li class="off">Chollos de marcas premium</li>
+        <li class="off">Proveedor privado y seguimiento</li>
+      </ul>
+      <a class="btn ghost" href="https://discord.gg/FhJFNcVEdF" target="_blank" rel="noopener">Entrar gratis <span class="arr">→</span></a>
+    </article>
+
+    <article class="pl star">
+      <span class="tag">Recomendado</span>
+      <h3>💎 Premium</h3>
+      <div class="price"><s data-only-promo hidden>45 €</s><b id="premPrice" data-to="45">0</b><b>€</b><span>/ mes</span></div>
+      <p class="promo" data-only-promo hidden>Hasta el 31 de diciembre, con la <strong>GPVA App incluida 1 año</strong>. Desde el 1 de enero, 45 €/mes.</p>
+      <p class="note">Sin permanencia. Te das de baja cuando quieras.</p>
+      <ul>
+        <li><strong>Seguimiento personalizado</strong> de tu perfil y tus anuncios</li>
+        <li><strong>Proveedor privado</strong>: lotes de calidad a precio de revendedor</li>
+        <li><strong>Formación en vídeo</strong>: proveedor, doblado, Vinted, fiscalidad y cómo escalar</li>
+        <li><strong>Chollos por marca</strong>: Carhartt, Ralph Lauren, Stone Island y más</li>
+        <li><strong>Bots con IA ilimitados</strong> y legit check</li>
+        <li><strong>Fotos profesionales</strong> de tus prendas sobre fondo de estudio</li>
+        <li><strong>Llamada grupal semanal</strong> y chat de miembros</li>
+        <li><strong>Mentoría 1:1 gratis</strong> · las siguientes, 50 € la hora</li>
+      </ul>
+      <a class="btn pulse" href="https://discord.gg/FhJFNcVEdF" target="_blank" rel="noopener">Quiero Premium <span class="arr">→</span></a>
+    </article>
+
+    <article class="pl" id="appPlan">
+      <span class="tag">Nuevo</span>
+      <h3>📱 GPVA App</h3>
+      <div class="seg" role="group" aria-label="Elige el plan de la app"><span class="knob"></span><button type="button" aria-pressed="true" data-p="35" data-n="60" data-k="0">App</button><button type="button" aria-pressed="false" data-p="49" data-n="150" data-k="1">Pro</button><button type="button" aria-pressed="false" data-p="69" data-n="400" data-k="2">Max</button></div>
+      <div class="price"><b id="appPrice" data-to="35">0</b><b>€</b><span>/ mes</span></div>
+      <div class="meter"><div class="lbl"><span>Prendas con IA al mes</span><b id="appN">60</b></div><div class="trk"><i id="appBar"></i></div></div>
+      <ul>
+        <li><strong>De la foto al anuncio</strong> con IA</li>
+        <li><strong>Sube y resube a Vinted</strong> con la extensión, también en serie y programado</li>
+        <li><strong>Contesta a compradores</strong> con IA, plantillas y ofertas</li>
+        <li><strong>Etiquetas, pedidos, inventario y finanzas</strong> en un solo sitio</li>
+      </ul>
+      <a class="btn ghost" href="https://app.gpvastudio.com/" target="_blank" rel="noopener">Ver la app <span class="arr">→</span></a>
+    </article>
+  </div>
+
+  <div class="combo" id="combo" data-only-normal>
+    <div class="eq">Premium <em>+</em> App</div>
+    <p>Todo lo del Discord y la app para llevar tu reventa, en un solo pago.</p>
+    <div class="cp"><s>80 €</s><b>70 €</b><span>/ mes</span> <span class="save">Ahorras 10 €</span></div>
+  </div>
+
+  <div class="howto">
+    <div><b>1 · Entra gratis</b>Únete al Discord con el botón y prueba los bots desde el primer minuto.</div>
+    <div><b>2 · Elige tu plan</b>En el canal 💎 premium pulsa el plan que quieras. El bot te manda un enlace de pago seguro con Stripe.</div>
+    <div><b>3 · Acceso automático</b>Al pagar, el bot te da el rol Premium y se abren tus canales. Sin esperas.</div>
+  </div>
+</div></section>
+
+<script>
+(function(){
+  var END=Date.parse('2027-01-01T00:00:00+01:00'),promo=Date.now()<END;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('#planes [data-only-promo]').forEach(function(e){e.hidden=!promo});
+  document.querySelectorAll('#planes [data-only-normal]').forEach(function(e){e.hidden=promo});
+  var pp=document.getElementById('premPrice');if(promo)pp.setAttribute('data-to','35');
+  // ticks
+  var tick='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>';
+  document.querySelectorAll('.pl li').forEach(function(li){li.insertAdjacentHTML('afterbegin',tick)});
+  document.querySelectorAll('.pl').forEach(function(pl){pl.querySelectorAll('li').forEach(function(li,k){li.style.transitionDelay=(250+k*70)+'ms';li.querySelector('path').style.transitionDelay=(350+k*70)+'ms'})});
+  // contador de precio
+  function count(el,to){if(reduce){el.textContent=to;return}var from=+el.textContent||0,t0=null;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+  // aparición
+  var cards=[].slice.call(document.querySelectorAll('.pl')),combo=document.getElementById('combo');
+  function reveal(el,k){setTimeout(function(){el.classList.add('in');el.querySelectorAll('[data-to]').forEach(function(b){count(b,+b.getAttribute('data-to'))})},k*140)}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);if(e.target===combo)combo.classList.add('in');else reveal(e.target,cards.indexOf(e.target))}})},{threshold:.2});cards.forEach(function(c){io.observe(c)});io.observe(combo)}
+  else{cards.forEach(reveal);combo.classList.add('in')}
+  // inclinación 3D con el ratón
+  if(!reduce&&matchMedia('(hover:hover)').matches)cards.forEach(function(c){
+    c.addEventListener('pointermove',function(e){if(!c.classList.contains('in'))return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add('tilting');c.style.setProperty('--ry',(x*8).toFixed(2)+'deg');c.style.setProperty('--rx',(-y*8).toFixed(2)+'deg')});
+    c.addEventListener('pointerleave',function(){c.classList.remove('tilting');c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')})});
+  // selector de la app
+  var seg=document.querySelector('#appPlan .seg'),knob=seg.querySelector('.knob'),ap=document.getElementById('appPrice'),an=document.getElementById('appN'),bar=document.getElementById('appBar');
+  seg.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){seg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});knob.style.transform='translateX('+(+b.dataset.k*100)+'%)';count(ap,+b.dataset.p);count(an,+b.dataset.n);bar.style.transform='scaleX('+(+b.dataset.n/400)+')'})});
+  bar.style.transform='scaleX(.15)';
+  // cuenta atrás
+  if(promo){var d=document.getElementById('cdd'),h=document.getElementById('cdh'),m=document.getElementById('cdm'),s=document.getElementById('cds');
+    (function up(){var r=Math.max(0,END-Date.now());if(r===0){location.reload();return}var z=function(n){return(n<10?'0':'')+n};d.textContent=Math.floor(r/864e5);h.textContent=z(Math.floor(r/36e5)%24);m.textContent=z(Math.floor(r/6e4)%60);s.textContent=z(Math.floor(r/1e3)%60);setTimeout(up,1000)})()}
+})();
+</script>
+
 <section id="discord"><div class="wrap">
   <div class="join">
     <div class="card" id="resenas">
@@ -741,69 +917,7 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,5,5,.94)
 })();
 </script>
 
-<section id="planes"><div class="wrap">
-  <div class="head c"><span class="mono">Planes</span><h2>Empieza gratis. <span class="thin">Sube de nivel cuando quieras.</span></h2></div>
-  <div class="plans">
-    <article class="plan">
-      <span class="tag">Para empezar</span>
-      <h3>Gratis</h3>
-      <div class="price"><b>0 €</b><span>para siempre</span></div>
-      <ul>
-        <li>Chollos de <strong>Nike</strong> y <strong>Adidas</strong> en tiempo real</li>
-        <li>Bots de títulos, descripciones y precios: 5 usos de prueba de cada uno</li>
-        <li>Auditor de anuncios</li>
-        <li>Comunidad: chat, preguntas, fotos y éxitos</li>
-        <li>Guías para empezar desde cero</li>
-        <li class="off">Chollos de marcas premium</li>
-        <li class="off">Proveedor privado y seguimiento</li>
-      </ul>
-      <a class="btn ghost" href="https://discord.gg/FhJFNcVEdF" target="_blank" rel="noopener">Entrar gratis <span class="arr">→</span></a>
-    </article>
-    <article class="plan top">
-      <span class="tag">Recomendado</span>
-      <h3>💎 Premium</h3>
-      <div class="price"><b data-promo="35 €" data-normal="45 €">45 €</b><span>/ mes</span></div>
-      <p class="promo" data-only-promo hidden><strong>Hasta el 31 de diciembre:</strong> 35 €/mes con la <strong>GPVA App incluida 1 año</strong>. Desde el 1 de enero, 45 €/mes.</p>
-      <p class="note">Sin permanencia. Te das de baja cuando quieras.</p>
-      <ul>
-        <li><strong>Seguimiento personalizado</strong> de tu perfil y tus anuncios, uno a uno</li>
-        <li><strong>Proveedor privado</strong>: lotes de calidad a precio de revendedor</li>
-        <li><strong>Formación completa en vídeo</strong>: proveedor, doblado, subir a Vinted, fiscalidad y cómo escalar, paso a paso</li>
-        <li><strong>Chollos por marca en tiempo real</strong>: Carhartt, Ralph Lauren, Stone Island, Burberry y más</li>
-        <li><strong>Bots con IA ilimitados</strong>: títulos, descripciones, precios, auditor y legit check, sin límite diario</li>
-        <li><strong>Fotos profesionales</strong>: tu prenda doblada con estilo y sobre fondo de estudio en un clic</li>
-        <li><strong>Llamada grupal semanal</strong> y chat de miembros</li>
-        <li><strong>Plantilla de Excel</strong> para llevar tus ventas</li>
-        <li><strong>Mentorías 1:1</strong>: 1 sesión gratuita incluida · las siguientes, 50 € la hora</li>
-      </ul>
-      <a class="btn pulse" href="https://discord.gg/FhJFNcVEdF" target="_blank" rel="noopener">Quiero Premium <span class="arr">→</span></a>
-    </article>
-    <article class="plan">
-      <span class="tag">Nuevo</span>
-      <h3>📱 GPVA App</h3>
-      <div class="price"><span>desde</span><b>35 €</b><span>/ mes</span></div>
-      <p class="note">Tu reventa de Vinted organizada en un solo sitio, desde el ordenador o el móvil.</p>
-      <ul>
-        <li><strong>De la foto al anuncio</strong>: título, descripción y precio con IA</li>
-        <li><strong>Sube a Vinted en un clic</strong> con nuestra extensión de Chrome, en automático o revisándolo tú</li>
-        <li><strong>Panel de control</strong>: ventas, mensajes, envíos pendientes y prendas paradas</li>
-        <li><strong>Inventario y beneficio limpio</strong> de cada prenda y de cada lote</li>
-      </ul>
-      <div class="tiers">
-        <div><b>App</b><span>60 prendas/mes</span><em>35 €</em></div>
-        <div><b>App Pro</b><span>150 prendas/mes</span><em>49 €</em></div>
-        <div><b>App Max</b><span>400 prendas/mes</span><em>69 €</em></div>
-      </div>
-      <p class="note">¿Quieres las dos cosas? <strong>Premium + App: 70 €/mes</strong>.</p>
-      <a class="btn ghost" href="https://app.gpvastudio.com/" target="_blank" rel="noopener">Ver la app <span class="arr">→</span></a>
-    </article>
-  </div>
-  <div class="howto">
-    <div><b>1 · Entra gratis</b>Únete al Discord con el botón y prueba los bots desde el primer minuto.</div>
-    <div><b>2 · Elige tu plan</b>En el canal 💎 premium pulsa el plan que quieras. El bot te manda un enlace de pago seguro con Stripe.</div>
-    <div><b>3 · Acceso automático</b>Al pagar, el bot te da el rol Premium y se abren tus canales. Sin esperas.</div>
-  </div>
-</div></section>
+
 
 <section id="faq"><div class="wrap">
   <div class="head"><span class="mono">Dudas</span><h2>Rápido y claro</h2></div>
