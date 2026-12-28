@@ -424,6 +424,12 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,5,5,.94)
 /* Lo que no se ve no se anima */
 .offscreen,.offscreen *,.offscreen *::before,.offscreen *::after{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.btn.pulse::after,.play::before,.live i::after{animation:none!important;opacity:0}}
+.video video{background:#050505;object-fit:cover}
+.vplay{position:absolute;inset:0;display:grid;place-items:center;padding:0;border:0;background:transparent;cursor:pointer;padding-top:6%}
+.vplay .play{background:rgba(5,5,5,.55);transition:transform .2s}
+.vplay:hover .play{transform:scale(1.06)}
+.vplay[hidden]{display:none}
+@media (max-width:600px){.vplay .play{width:42px;height:42px;border-width:1.5px}.vplay .play::after{border-left-width:13px;border-block-width:8px;margin-left:3px}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dc" viewBox="0 0 24 24"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 -.3 13.5.1 17.9a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a13 13 0 0 1-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.1-.9-9.6-3.6-13.5ZM8 15.2c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></symbol></svg>
 
@@ -440,7 +446,8 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,5,5,.94)
     <h1>Tu comunidad de <span class="hl">Vinted</span><span class="thin">en Discord. Aprende a revender ropa junto a gente que ya lo hace.</span></h1>
     <div class="hvideo">
   <div class="video" id="videobox">
-    <div class="vposter"><div class="play"></div><b>Vídeo de presentación</b><span class="mono">Abraham y Miguel · GPVA Studio</span></div>
+    <video id="pvideo" src="/presentacion.mp4" poster="/portada-video.jpg" preload="none" playsinline></video>
+    <button class="vplay" id="vplay" type="button" aria-label="Reproducir el vídeo de presentación"><span class="play"></span></button>
   </div>
     <div class="vpoints"><span>Quiénes somos</span><span>A qué nos dedicamos</span><span>Qué encuentras en el Discord</span></div>
     </div>
@@ -749,6 +756,12 @@ Fecha: ___</p></div>
 var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('offscreen',!e.isIntersecting)})},{rootMargin:'100px'});
 document.querySelectorAll('header.hero,.marquee,main > section,footer').forEach(function(el){io.observe(el)});
 document.addEventListener('visibilitychange',function(){document.documentElement.classList.toggle('offscreen',document.hidden)});
+})();
+</script>
+<script>
+(function(){var v=document.getElementById('pvideo'),b=document.getElementById('vplay');if(!v||!b)return;
+b.addEventListener('click',function(){b.hidden=true;v.controls=true;v.play().catch(function(){})});
+v.addEventListener('ended',function(){v.controls=false;b.hidden=false;v.load()});
 })();
 </script>
 </body>
