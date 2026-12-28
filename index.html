@@ -430,6 +430,11 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,5,5,.94)
 .vplay:hover .play{transform:scale(1.06)}
 .vplay[hidden]{display:none}
 @media (max-width:600px){.vplay .play{width:42px;height:42px;border-width:1.5px}.vplay .play::after{border-left-width:13px;border-block-width:8px;margin-left:3px}}
+.plan .promo{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.85rem;color:var(--line);margin-top:-6px}
+.plan .price span:first-child:not(:only-child){order:0}
+.tiers{display:grid;gap:8px}
+.tiers div{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:10px;border:1px solid var(--faint);border-radius:12px;padding:10px 14px}
+.tiers b{font-weight:800}.tiers span{color:var(--dim);font-size:.85rem}.tiers em{font-style:normal;font-weight:900}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dc" viewBox="0 0 24 24"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 -.3 13.5.1 17.9a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a13 13 0 0 1-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.1-.9-9.6-3.6-13.5ZM8 15.2c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></symbol></svg>
 
@@ -464,9 +469,9 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,5,5,.94)
 <section id="discord"><div class="wrap">
   <div class="join">
     <div class="card" id="resenas">
-      <div class="rhead"><h3>Reseñas</h3><span class="mono">Solo miembros Premium y Elite</span></div>
+      <div class="rhead"><h3>Reseñas</h3><span class="mono">Solo miembros de pago</span></div>
       <div class="reviews" id="reviews"></div>
-      <button class="toggle" id="openReview" type="button">¿Eres Premium o Elite? Deja tu reseña</button>
+      <button class="toggle" id="openReview" type="button">¿Eres Premium o usas la App? Deja tu reseña</button>
       <div id="reviewBox"></div>
     </div>
   </div>
@@ -481,7 +486,7 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,5,5,.94)
       <div class="price"><b>0 €</b><span>para siempre</span></div>
       <ul>
         <li>Chollos de <strong>Nike</strong> y <strong>Adidas</strong> en tiempo real</li>
-        <li>Bots de títulos, descripciones y precios: 5 usos al día de cada uno</li>
+        <li>Bots de títulos, descripciones y precios: 5 usos de prueba de cada uno</li>
         <li>Auditor de anuncios</li>
         <li>Comunidad: chat, preguntas, fotos y éxitos</li>
         <li>Guías para empezar desde cero</li>
@@ -493,7 +498,8 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,5,5,.94)
     <article class="plan top">
       <span class="tag">Recomendado</span>
       <h3>💎 Premium</h3>
-      <div class="price"><b>35 €</b><span>/ mes</span></div>
+      <div class="price"><b data-promo="35 €" data-normal="45 €">45 €</b><span>/ mes</span></div>
+      <p class="promo" data-only-promo hidden><strong>Hasta el 31 de diciembre:</strong> 35 €/mes con la <strong>GPVA App incluida 1 año</strong>. Desde el 1 de enero, 45 €/mes.</p>
       <p class="note">Sin permanencia. Te das de baja cuando quieras.</p>
       <ul>
         <li><strong>Seguimiento personalizado</strong> de tu perfil y tus anuncios, uno a uno</li>
@@ -509,18 +515,23 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,5,5,.94)
       <a class="btn pulse" href="https://discord.gg/FhJFNcVEdF" target="_blank" rel="noopener">Quiero Premium <span class="arr">→</span></a>
     </article>
     <article class="plan">
-      <span class="tag">Arranque completo</span>
-      <h3>👑 Elite</h3>
-      <div class="price"><b>297 €</b><span>o 3 × 99 € con Klarna</span></div>
-      <p class="note">Pago único, no se renueva solo. Klarna sujeto a aprobación, o de una vez con tarjeta.</p>
+      <span class="tag">Nuevo</span>
+      <h3>📱 GPVA App</h3>
+      <div class="price"><span>desde</span><b>35 €</b><span>/ mes</span></div>
+      <p class="note">Tu reventa de Vinted organizada en un solo sitio, desde el ordenador o el móvil.</p>
       <ul>
-        <li><strong>Incluye todo lo de Premium</strong> durante 3 meses: seguimiento, proveedor privado, formación, chollos, bots ilimitados, fotos y llamadas</li>
-        <li><strong>Lote de 15 prendas de marca grado A</strong>, elegidas por nosotros para que se vendan rápido</li>
-        <li><strong>6 mentorías 1:1</strong>, una cada dos semanas</li>
-        <li><strong>Primer pedido al proveedor guiado</strong></li>
-        <li><strong>Segundo lote con un 20 % de descuento</strong> al acabar el segundo mes</li>
+        <li><strong>De la foto al anuncio</strong>: título, descripción y precio con IA</li>
+        <li><strong>Sube a Vinted en un clic</strong> con nuestra extensión de Chrome, en automático o revisándolo tú</li>
+        <li><strong>Panel de control</strong>: ventas, mensajes, envíos pendientes y prendas paradas</li>
+        <li><strong>Inventario y beneficio limpio</strong> de cada prenda y de cada lote</li>
       </ul>
-      <a class="btn ghost" href="https://discord.gg/FhJFNcVEdF" target="_blank" rel="noopener">Quiero Elite <span class="arr">→</span></a>
+      <div class="tiers">
+        <div><b>App</b><span>60 prendas/mes</span><em>35 €</em></div>
+        <div><b>App Pro</b><span>150 prendas/mes</span><em>49 €</em></div>
+        <div><b>App Max</b><span>400 prendas/mes</span><em>69 €</em></div>
+      </div>
+      <p class="note">¿Quieres las dos cosas? <strong>Premium + App: 70 €/mes</strong>.</p>
+      <a class="btn ghost" href="https://app.gpvastudio.com/" target="_blank" rel="noopener">Ver la app <span class="arr">→</span></a>
     </article>
   </div>
   <div class="howto">
@@ -533,10 +544,10 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,5,5,.94)
 <section id="faq"><div class="wrap">
   <div class="head"><span class="mono">Dudas</span><h2>Rápido y claro</h2></div>
   <div class="faq">
-    <details><summary>¿Entrar al Discord cuesta algo?</summary><p>No. Entras gratis, usas los bots con un límite diario y tienes los chollos de Nike y Adidas y toda la comunidad. Premium y Elite son opcionales.</p></details>
+    <details><summary>¿Entrar al Discord cuesta algo?</summary><p>No. Entras gratis, usas los bots con un límite diario y tienes los chollos de Nike y Adidas y toda la comunidad. Premium y la GPVA App son opcionales.</p></details>
     <details><summary>¿Cómo funcionan los bots de IA?</summary><p>En el canal de cada bot subes la foto de tu prenda (o pegas tu anuncio, en el caso del auditor) y en segundos te devuelve el título, la descripción, el precio o la nota con consejos para mejorar.</p></details>
-    <details><summary>¿Cómo pago y cómo me doy de baja?</summary><p>Todo se hace desde el Discord: en el canal 💎 premium eliges el plan y pagas con Stripe. Premium se renueva cada mes y puedes cancelarlo cuando quieras desde el portal de clientes; Elite es un pago único de 3 meses y no se renueva solo.</p></details>
-    <details><summary>¿Qué es el lote del plan Elite?</summary><p>Un lote de 15 prendas de marca grado A, elegidas por nosotros para que se vendan rápido, que te enviamos al contratar Elite. Al acabar el segundo mes puedes pedir un segundo lote con un 20 % de descuento.</p></details>
+    <details><summary>¿Cómo pago y cómo me doy de baja?</summary><p>Todo se hace desde el Discord: en el canal 💎 premium eliges el plan y pagas con Stripe. Premium se renueva cada mes y puedes cancelarlo cuando quieras desde el portal de clientes.</p></details>
+    <details><summary>¿Qué es la GPVA App?</summary><p>Nuestra app para llevar la reventa: creas el anuncio desde la foto, lo subes a Vinted con la extensión de Chrome y controlas ventas, envíos, inventario y beneficio. Tiene tres planes según las prendas con IA que necesites al mes (60, 150 o 400), o va junto al Premium por 70 €/mes.</p></details>
     <details><summary>¿Los chollos son de Vinted España?</summary><p>Sí. El bot busca en Vinted España y avisa en el canal de cada marca en cuanto aparece una prenda por debajo de su precio habitual.</p></details>
     <details><summary>¿Necesito experiencia?</summary><p>No. Hay guías para empezar desde cero y, si eres Premium, te hacemos seguimiento de tu perfil y tus anuncios.</p></details>
     <details><summary>¿Cuánto voy a ganar?</summary><p>No lo prometemos. Te damos las herramientas y lo que a nosotros nos funciona; el resultado depende de ti y del mercado.</p></details>
@@ -693,7 +704,7 @@ Fecha: ___</p></div>
 
   if(YOUTUBE_ID){document.getElementById('videobox').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(YOUTUBE_ID)+'?rel=0" title="Presentación GPVA Studio" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>'}
 
-  var items=['Comunidad','Chollos Nike','Chollos Adidas','Bots con IA','Proveedor privado','Mentorías 1:1','Llamada semanal','Legit check'];
+  var items=['GPVA App','Comunidad','Chollos Nike','Chollos Adidas','Bots con IA','Proveedor privado','Mentorías 1:1','Llamada semanal','Legit check'];
   var t=document.getElementById('track'),h=items.map(function(x){return '<span>'+x+'</span>'}).join('');t.innerHTML=h+h;
 
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -715,7 +726,7 @@ Fecha: ___</p></div>
     st.addEventListener('mouseenter',function(){clearInterval(timer)});st.addEventListener('mouseleave',auto);
     size();lay();auto();window.addEventListener('resize',size);if(document.fonts)document.fonts.ready.then(size);
   } else {
-    box.innerHTML='<div class="empty"><b>Aún no hay reseñas publicadas</b>Las primeras opiniones de nuestros miembros Premium y Elite aparecerán aquí.</div>';
+    box.innerHTML='<div class="empty"><b>Aún no hay reseñas publicadas</b>Las primeras opiniones de nuestros miembros aparecerán aquí.</div>';
   }
 
   var rb=document.getElementById('reviewBox'), ob=document.getElementById('openReview'), stars=5;
@@ -725,7 +736,7 @@ Fecha: ___</p></div>
     '<input type="hidden" name="form-name" value="resena"><p hidden><label>No rellenar <input name="bot-field"></label></p>'+
     '<input type="hidden" name="estrellas" id="r-est" value="5">'+
     '<label>Nombre<input id="r-nombre" name="nombre" placeholder="Solo se publica el nombre"></label>'+
-    '<label>Tu plan<select id="r-plan" name="plan"><option>Premium</option><option>Elite</option></select></label>'+
+    '<label>Tu plan<select id="r-plan" name="plan"><option>Premium</option><option>GPVA App</option></select></label>'+
     '<label class="full">Email con el que pagaste<input id="r-email" name="email" type="email" placeholder="Para comprobar que eres miembro. No se publica"></label>'+
     '<div class="full" style="display:grid;gap:6px"><span class="mono" style="letter-spacing:.04em;font-size:.78rem;font-family:var(--display);font-weight:600">VALORACIÓN</span><div class="rate" id="rate">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-n="'+n+'" class="on" aria-label="'+n+' estrellas">★</button>'}).join('')+'</div></div>'+
     '<label class="full">Tu reseña<textarea id="r-texto" name="resena" maxlength="400" placeholder="¿Qué te ha aportado la comunidad?"></textarea></label>'+
@@ -763,6 +774,11 @@ document.addEventListener('visibilitychange',function(){document.documentElement
 b.addEventListener('click',function(){b.hidden=true;v.controls=true;v.play().catch(function(){})});
 v.addEventListener('ended',function(){v.controls=false;b.hidden=false;v.load()});
 })();
+</script>
+<script>
+(function(){var promo=Date.now()<Date.parse('2027-01-01T00:00:00+01:00');if(!promo)return;
+document.querySelectorAll('[data-promo]').forEach(function(e){e.textContent=e.getAttribute('data-promo')});
+document.querySelectorAll('[data-only-promo]').forEach(function(e){e.hidden=false});})();
 </script>
 </body>
 </html>
